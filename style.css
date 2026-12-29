@@ -72,3 +72,4 @@ textarea { resize: vertical; }
   .tile:last-child:nth-child(odd) { grid-column: auto; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+#gmail { justify-self: start; }

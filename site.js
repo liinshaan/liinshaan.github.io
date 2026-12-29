@@ -98,10 +98,6 @@ form.addEventListener('submit', (event) => {
   const name = $('from').value.trim();
   const subject = encodeURIComponent('Hi Lin, from ' + name);
   const body = encodeURIComponent($('message').value.trim() + '\r\n\r\n' + name);
-  if (event.submitter && event.submitter.value === 'app') {
-    location.href = 'mailto:' + MAIL + '?subject=' + subject + '&body=' + body;
-  } else {
-    window.open('https://mail.google.com/mail/?view=cm&fs=1&to=' + MAIL + '&su=' + subject + '&body=' + body, '_blank', 'noopener');
-  }
-  $('sent').textContent = "Your email should be open now. Press send there. If nothing opened, write to me at " + MAIL + '.';
+  window.open('https://mail.google.com/mail/?view=cm&fs=1&to=' + MAIL + '&su=' + subject + '&body=' + body, '_blank', 'noopener');
+  $('sent').textContent = "Gmail should be open now. Press send there. If nothing opened, write to me at " + MAIL + '.';
 });
