@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lin Yang</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Computer engineering student in Barcelona. I make computers do fun things. See what I've built.">
+<meta property="og:title" content="Lin Yang | Computer engineering student">
+<meta property="og:description" content="I make computers do fun things. See what I've built.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://liinshaan.github.io/img/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B1B4D">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="mono">lin<i>.builds</i></span>
+  <div class="switch" role="group" aria-label="Choose how the site explains things">
+    <button id="human" aria-pressed="true">Human</button>
+    <button id="nerd" aria-pressed="false">Nerd</button>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <img src="img/lin.jpg" alt="Lin on stage, smiling and holding a microphone" width="660" height="660">
+    <div>
+      <p class="mono hello">&gt; hello, world</p>
+      <h1>I'm Lin. I make computers do fun things.</h1>
+      <p class="lead" id="intro" aria-live="polite">I study computer engineering in Barcelona. It's way more fun than it sounds, and this page is my proof.</p>
+      <div class="row">
+        <a class="button" href="https://www.linkedin.com/in/linshan-yang-liu">LinkedIn</a>
+        <a class="button" href="https://github.com/liinshaan">GitHub</a>
+        <span class="button soon">Instagram soon</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Things I've built</h2>
+    <div id="tiles"></div>
+    <article class="panel" aria-live="polite">
+      <p class="mono" id="path"></p>
+      <div><h3 id="name"></h3><p id="text"></p><div class="row" id="actions"></div></div>
+    </article>
+  </section>
+
+  <section>
+    <h2>When I'm not coding</h2>
+    <p id="about">I bring companies to our student career fair, argue for fun in a debate club, build things at a startup, and I'm part of START and START Women.</p>
+  </section>
+
+  <section>
+    <h2>Got an internship, or an idea?</h2>
+    <a class="button main" href="mailto:linshanyang8@gmail.com">Say hi</a>
+    <p class="mail">linshanyang8@gmail.com</p>
+  </section>
+</main>
+</div>
+<script src="projects.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
