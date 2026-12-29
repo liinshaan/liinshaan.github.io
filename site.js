@@ -102,6 +102,7 @@ form.addEventListener('submit', async (event) => {
   try {
     const answer = await fetch('https://formsubmit.co/ajax/' + MAIL, {
       method: 'POST',
+      signal: AbortSignal.timeout(30000),
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({ ...data, _subject: 'New message from your website' })
     });
@@ -112,7 +113,9 @@ form.addEventListener('submit', async (event) => {
     $('say-hi').setAttribute('aria-expanded', false);
     $('sent').textContent = 'Thank you! Your message is on its way to me.';
   } catch (error) {
-    $('sent').textContent = "Your message wasn't sent. Please try again, or write to me at " + MAIL + '.';
+    $('sent').textContent = error.name === 'TimeoutError'
+      ? "This is taking too long, so I can't be sure your message was sent. Please write to me at " + MAIL + '.'
+      : "Your message wasn't sent. Please try again, or write to me at " + MAIL + '.';
   }
   $('send').disabled = false;
   $('send').textContent = 'Send';
