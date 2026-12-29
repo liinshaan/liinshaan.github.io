@@ -12,7 +12,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B1B4D">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <div class="wrap">
@@ -56,21 +56,20 @@
     <h2>Got an internship, or an idea?</h2>
     <button class="button main" id="say-hi" aria-expanded="false" aria-controls="contact">Say hi</button>
     <p class="mail">linshanyang8@gmail.com</p>
-    <form id="contact" action="https://formsubmit.co/linshanyang8@gmail.com" method="POST" hidden>
-      <div class="two">
-        <label for="from">Your name<input id="from" name="name" autocomplete="name" maxlength="100" required></label>
-        <label for="email">Your email<input id="email" name="email" type="email" autocomplete="email" maxlength="200" required></label>
+    <form id="contact" hidden>
+      <label for="from">Your name<input id="from" name="name" autocomplete="name" maxlength="100" required></label>
+      <label for="message">Your message<textarea id="message" name="message" rows="5" maxlength="1500" required></textarea></label>
+      <div class="row">
+        <button class="button main" id="gmail" value="gmail">Send with Gmail</button>
+        <button class="button" value="app">Send with my email app</button>
       </div>
-      <label for="message">Your message<textarea id="message" name="message" rows="5" maxlength="4000" required></textarea></label>
-      <input class="trap" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button class="button main" id="send">Send</button>
-      <p class="note">Your message reaches me by email through FormSubmit, which keeps it for 30 days.</p>
+      <p class="note">Your email opens with the message ready. Press send there and it reaches me.</p>
     </form>
     <p id="sent" role="status"></p>
   </section>
 </main>
 </div>
 <script src="projects.js"></script>
-<script src="site.js?v=3"></script>
+<script src="site.js?v=4"></script>
 </body>
 </html>

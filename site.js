@@ -82,7 +82,7 @@ addEventListener('hashchange', openFromLink);
 draw();
 openFromLink();
 
-// "Say hi" opens a form. FormSubmit sends each message to Lin's inbox.
+// "Say hi" opens a form that writes an email to Lin, ready to send.
 const MAIL = 'linshanyang8@gmail.com';
 const form = $('contact');
 
@@ -93,30 +93,15 @@ $('say-hi').addEventListener('click', () => {
   if (!form.hidden) $('from').focus();
 });
 
-form.addEventListener('submit', async (event) => {
+form.addEventListener('submit', (event) => {
   event.preventDefault();
-  const data = Object.fromEntries(new FormData(form));
-  $('send').disabled = true;
-  $('send').textContent = 'Sending...';
-  $('sent').textContent = '';
-  try {
-    const answer = await fetch('https://formsubmit.co/ajax/' + MAIL, {
-      method: 'POST',
-      signal: AbortSignal.timeout(30000),
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ ...data, _subject: 'New message from your website' })
-    });
-    const result = await answer.json();
-    if (!answer.ok || String(result.success) !== 'true') throw new Error(result.message);
-    form.reset();
-    form.hidden = true;
-    $('say-hi').setAttribute('aria-expanded', false);
-    $('sent').textContent = 'Thank you! Your message is on its way to me.';
-  } catch (error) {
-    $('sent').textContent = error.name === 'TimeoutError'
-      ? "This is taking too long, so I can't be sure your message was sent. Please write to me at " + MAIL + '.'
-      : "Your message wasn't sent. Please try again, or write to me at " + MAIL + '.';
+  const name = $('from').value.trim();
+  const subject = encodeURIComponent('Hi Lin, from ' + name);
+  const body = encodeURIComponent($('message').value.trim() + '\r\n\r\n' + name);
+  if (event.submitter && event.submitter.value === 'app') {
+    location.href = 'mailto:' + MAIL + '?subject=' + subject + '&body=' + body;
+  } else {
+    window.open('https://mail.google.com/mail/?view=cm&fs=1&to=' + MAIL + '&su=' + subject + '&body=' + body, '_blank', 'noopener');
   }
-  $('send').disabled = false;
-  $('send').textContent = 'Send';
+  $('sent').textContent = "Your email should be open now. Press send there. If nothing opened, write to me at " + MAIL + '.';
 });
