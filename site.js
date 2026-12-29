@@ -81,3 +81,39 @@ function openFromLink() {
 addEventListener('hashchange', openFromLink);
 draw();
 openFromLink();
+
+// "Say hi" opens a form. FormSubmit sends each message to Lin's inbox.
+const MAIL = 'linshanyang8@gmail.com';
+const form = $('contact');
+
+$('say-hi').addEventListener('click', () => {
+  form.hidden = !form.hidden;
+  $('say-hi').setAttribute('aria-expanded', !form.hidden);
+  $('sent').textContent = '';
+  if (!form.hidden) $('from').focus();
+});
+
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const data = Object.fromEntries(new FormData(form));
+  $('send').disabled = true;
+  $('send').textContent = 'Sending...';
+  $('sent').textContent = '';
+  try {
+    const answer = await fetch('https://formsubmit.co/ajax/' + MAIL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ ...data, _subject: 'New message from your website' })
+    });
+    const result = await answer.json();
+    if (!answer.ok || String(result.success) !== 'true') throw new Error(result.message);
+    form.reset();
+    form.hidden = true;
+    $('say-hi').setAttribute('aria-expanded', false);
+    $('sent').textContent = 'Thank you! Your message is on its way to me.';
+  } catch (error) {
+    $('sent').textContent = "Your message wasn't sent. Please try again, or write to me at " + MAIL + '.';
+  }
+  $('send').disabled = false;
+  $('send').textContent = 'Send';
+});

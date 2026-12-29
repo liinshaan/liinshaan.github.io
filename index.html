@@ -2,17 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Lin Yang</title>
+<title>Lin Yang Liu</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Computer engineering student in Barcelona. I make computers do fun things. See what I've built.">
-<meta property="og:title" content="Lin Yang | Computer engineering student">
+<meta property="og:title" content="Lin Yang Liu | Computer engineering student">
 <meta property="og:description" content="I make computers do fun things. See what I've built.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://liinshaan.github.io/img/preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B1B4D">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <div class="wrap">
@@ -54,12 +54,23 @@
 
   <section>
     <h2>Got an internship, or an idea?</h2>
-    <a class="button main" href="mailto:linshanyang8@gmail.com">Say hi</a>
+    <button class="button main" id="say-hi" aria-expanded="false" aria-controls="contact">Say hi</button>
     <p class="mail">linshanyang8@gmail.com</p>
+    <form id="contact" action="https://formsubmit.co/linshanyang8@gmail.com" method="POST" hidden>
+      <div class="two">
+        <label for="from">Your name<input id="from" name="name" autocomplete="name" maxlength="100" required></label>
+        <label for="email">Your email<input id="email" name="email" type="email" autocomplete="email" maxlength="200" required></label>
+      </div>
+      <label for="message">Your message<textarea id="message" name="message" rows="5" maxlength="4000" required></textarea></label>
+      <input class="trap" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="button main" id="send">Send</button>
+      <p class="note">Your message reaches me by email through FormSubmit, which keeps it for 30 days.</p>
+    </form>
+    <p id="sent" role="status"></p>
   </section>
 </main>
 </div>
 <script src="projects.js"></script>
-<script src="site.js"></script>
+<script src="site.js?v=2"></script>
 </body>
 </html>
