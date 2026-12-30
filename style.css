@@ -71,5 +71,6 @@ textarea { resize: vertical; }
   #tiles { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
   .tile:last-child:nth-child(odd) { grid-column: auto; }
 }
+@media (max-width: 359px) { .switch button { padding: 0 12px; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
 #gmail { justify-self: start; }

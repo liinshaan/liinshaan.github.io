@@ -1,4 +1,4 @@
-# Lin's website
+# itslinshanyang
 
 My personal website: who I am and the projects I've built, explained in everyday words or in technical ones.
 
