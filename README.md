@@ -1,5 +1,7 @@
 # itslinshanyang
 
+**Visit the website: [liinshaan.github.io](https://liinshaan.github.io/)**
+
 My personal website: who I am and the projects I've built, explained in everyday words or in technical ones.
 
 - `projects.js`: the projects. Copy a block to add one.
